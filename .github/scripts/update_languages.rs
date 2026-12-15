@@ -14,7 +14,7 @@ use std::process;
 const EXCLUDED: &[&str] = &["CSS", "SCSS", "Sass", "Less", "Stylus", "HTML", "Handlebars"];
 
 /// The README line that introduces the block.
-const COMMAND_LINE: &str = "needles@github:~$ cat languages.txt";
+const COMMAND_LINE: &str = "voxa@github:~$ cat languages.txt";
 
 const MAX_ROWS: usize = 5;
 const MIN_PERCENT: f64 = 0.1;
@@ -192,7 +192,7 @@ mod tests {
         s
     }
 
-    const README: &str = "```console\nneedles@github:~$ cat stack.txt\nlanguages    Rust\n\nneedles@github:~$ cat languages.txt\nOld          row\nAnother old row\n\nneedles@github:~$ cat motto.txt\nRewrite it in Rust.\n```\n\n[Link](https://example.com)\n";
+    const README: &str = "```console\nvoxa@github:~$ cat stack.txt\nlanguages    Rust\n\nvoxa@github:~$ cat languages.txt\nOld          row\nAnother old row\n\nvoxa@github:~$ cat motto.txt\nRewrite it in Rust.\n```\n\n[Link](https://example.com)\n";
 
     #[test]
     fn aggregates_and_excludes() {
@@ -319,20 +319,20 @@ mod tests {
 
     #[test]
     fn replaces_empty_section() {
-        let readme = "a\nneedles@github:~$ cat languages.txt\n\nb\n";
+        let readme = "a\nvoxa@github:~$ cat languages.txt\n\nb\n";
         let out = replace_section(readme, &["X".to_string()]).unwrap();
-        assert_eq!(out, "a\nneedles@github:~$ cat languages.txt\nX\n\nb\n");
+        assert_eq!(out, "a\nvoxa@github:~$ cat languages.txt\nX\n\nb\n");
     }
 
     #[test]
     fn full_update() {
         let out = update(README, "Rust\t3\nGo\t1\nCSS\t50\n").unwrap();
         assert!(out.contains(&format!(
-            "needles@github:~$ cat languages.txt\nRust         75.0%  {}\nGo           25.0%  {}\n\nneedles@github:~$ cat motto.txt\n",
+            "voxa@github:~$ cat languages.txt\nRust         75.0%  {}\nGo           25.0%  {}\n\nvoxa@github:~$ cat motto.txt\n",
             bar(22, true),
             bar(7, true)
         )));
-        assert!(out.starts_with("```console\nneedles@github:~$ cat stack.txt\n"));
+        assert!(out.starts_with("```console\nvoxa@github:~$ cat stack.txt\n"));
         assert!(out.ends_with("```\n\n[Link](https://example.com)\n"));
     }
 

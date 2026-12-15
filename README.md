@@ -1,28 +1,28 @@
 ```console
-needles@github:~$ whoami
-Needles. Rust maximalist.
+voxa@github:~$ whoami
+Lil Voxa. Rust maximalist.
 
-needles@github:~$ cat about.txt
+voxa@github:~$ cat about.txt
 In the Rust matrix since June 2023, before the hype.
 I use Neovim, Claude Code, and my own custom tools.
-Telegram: @notneedles
+Portfolio: lilvoxa.github.io
 
-needles@github:~$ cat stack.txt
+voxa@github:~$ cat stack.txt
 languages    Rust · TypeScript · HTML5 · CSS
 runtime      Node.js · Bun · npm
 data         PostgreSQL · SurrealDB · Valkey · Zstandard
 containers   Docker · Kubernetes · K3s · containerd
 system       Debian · Linux · Bash · Git · GitHub
 
-needles@github:~$ cat languages.txt
+voxa@github:~$ cat languages.txt
 Rust         69.3%  █████████████████████
 TypeScript   21.5%  ██████▌
 JavaScript    5.8%  ██
 Python        2.1%  ▌
 Go            0.8%  ▌
 
-needles@github:~$ cat motto.txt
+voxa@github:~$ cat motto.txt
 Rewrite it in Rust. 🦀
 
-needles@github:~$ █
+voxa@github:~$ █
 ```
