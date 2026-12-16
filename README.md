@@ -8,7 +8,6 @@ I use Neovim, Claude Code, and my own custom tools.
 
 voxa@github:~$ cat stack.txt
 languages    Rust · TypeScript · HTML5 · CSS
-runtime      Node.js · Bun · npm
 data         PostgreSQL · SurrealDB · Valkey · Zstandard
 containers   Docker · Kubernetes · K3s · containerd
 system       Debian · Linux · Bash · Git · GitHub
