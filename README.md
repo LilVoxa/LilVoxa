@@ -14,11 +14,11 @@ containers   Docker · Kubernetes · K3s · containerd
 system       Debian · Linux · Bash · Git · GitHub
 
 voxa@github:~$ cat languages.txt
-Rust         68.9%  ████████████████████▌
-TypeScript   22.3%  ██████▌
-JavaScript    5.6%  █▌
+Rust         67.8%  ████████████████████▌
+TypeScript   23.5%  ███████
+JavaScript    5.5%  █▌
 Python        2.0%  ▌
-Go            0.8%  ▌
+Go            0.7%  ▌
 
 voxa@github:~$ cat motto.txt
 Rewrite it in Rust. 🦀
