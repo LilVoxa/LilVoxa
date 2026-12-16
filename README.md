@@ -26,4 +26,4 @@ Rewrite it in Rust. 🦀
 voxa@github:~$ █
 ```
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-lilvoxa.github.io-000000?style=for-the-badge)](https://lilvoxa.github.io) [![Twitch](https://img.shields.io/badge/Twitch-lilvoxa-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/lilvoxa) [![Kick](https://img.shields.io/badge/Kick-lilvoxa-53FC18?style=for-the-badge&logo=kick&logoColor=black)](https://kick.com/lilvoxa) [![X](https://img.shields.io/badge/X-lilvoxa-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/lilvoxa)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge)](https://lilvoxa.github.io) [![Twitch](https://img.shields.io/badge/-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/lilvoxa) [![Kick](https://img.shields.io/badge/-53FC18?style=for-the-badge&logo=kick&logoColor=black)](https://kick.com/lilvoxa) [![X](https://img.shields.io/badge/-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/lilvoxa)
