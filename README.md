@@ -5,7 +5,6 @@ Lil Voxa. Rust maximalist.
 voxa@github:~$ cat about.txt
 In the Rust matrix since June 2023, before the hype.
 I use Neovim, Claude Code, and my own custom tools.
-Portfolio: lilvoxa.github.io
 
 voxa@github:~$ cat stack.txt
 languages    Rust · TypeScript · HTML5 · CSS
@@ -26,3 +25,5 @@ Rewrite it in Rust. 🦀
 
 voxa@github:~$ █
 ```
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-lilvoxa.github.io-000000?style=for-the-badge)](https://lilvoxa.github.io)
