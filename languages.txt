@@ -1,0 +1,7 @@
+voxa@github:~$ cat languages.txt
+Rust         68.1%  ████████████████████▌
+TypeScript   23.4%  ███████
+JavaScript    5.4%  █▌
+Python        1.9%  ▌
+Go            0.7%  ▌
+

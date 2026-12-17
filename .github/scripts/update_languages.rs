@@ -1,6 +1,6 @@
-//! Rewrites the `cat languages.txt` block of the profile README.
+//! Rewrites the rows of `languages.txt` (the block under the `cat languages.txt` line).
 //!
-//! Usage: update_languages <path-to-README>  (TSV `language<TAB>bytes` on stdin)
+//! Usage: update_languages <path-to-languages.txt>  (TSV `language<TAB>bytes` on stdin)
 //!
 //! Standard library only. Build with `rustc --edition 2021 -O update_languages.rs`.
 
@@ -13,7 +13,7 @@ use std::process;
 /// Languages left out of the stats (styles and markup). Edit freely.
 const EXCLUDED: &[&str] = &["CSS", "SCSS", "Sass", "Less", "Stylus", "HTML", "Handlebars"];
 
-/// The README line that introduces the block.
+/// The line that introduces the block.
 const COMMAND_LINE: &str = "voxa@github:~$ cat languages.txt";
 
 const MAX_ROWS: usize = 5;
@@ -154,7 +154,7 @@ fn update(readme: &str, tsv: &str) -> Result<String, String> {
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().collect();
     if args.len() != 2 {
-        return Err("usage: update_languages <path-to-README> < languages.tsv".to_string());
+        return Err("usage: update_languages <path-to-languages.txt> < languages.tsv".to_string());
     }
     let path = &args[1];
     let mut tsv = String::new();
