@@ -26,6 +26,9 @@ jobs:
           rustc --edition 2021 --test .github/scripts/update_languages.rs -o "$RUNNER_TEMP/update_languages_test"
           "$RUNNER_TEMP/update_languages_test"
           rustc --edition 2021 -O .github/scripts/update_languages.rs -o "$RUNNER_TEMP/update_languages"
+          rustc --edition 2021 --test .github/scripts/render_stats.rs -o "$RUNNER_TEMP/render_stats_test"
+          "$RUNNER_TEMP/render_stats_test"
+          rustc --edition 2021 -O .github/scripts/render_stats.rs -o "$RUNNER_TEMP/render_stats"
 
       - name: Check for the token
         id: token
@@ -62,20 +65,70 @@ jobs:
           done
           echo "Collected $(wc -l < "$tsv") language rows"
 
+      - name: Collect profile stats
+        if: steps.token.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.LANGS_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/stats.tsv"
+          stars=$(gh api --paginate 'user/repos?affiliation=owner&per_page=100' \
+            --jq '.[] | select(.fork | not) | .stargazers_count' | awk '{ s += $1 } END { print s + 0 }')
+          gh api graphql -f query='
+            query {
+              viewer {
+                contributionsCollection {
+                  totalCommitContributions
+                  restrictedContributionsCount
+                  totalPullRequestReviewContributions
+                }
+                pullRequests { totalCount }
+                issues { totalCount }
+                followers { totalCount }
+                repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+              }
+            }' --jq '.data.viewer |
+              "commits\t\(.contributionsCollection.totalCommitContributions + .contributionsCollection.restrictedContributionsCount)",
+              "prs\t\(.pullRequests.totalCount)",
+              "issues\t\(.issues.totalCount)",
+              "contributed\t\(.repositoriesContributedTo.totalCount)",
+              "reviews\t\(.contributionsCollection.totalPullRequestReviewContributions)",
+              "followers\t\(.followers.totalCount)"' > "$out.graphql"
+          { printf 'stars\t%s\n' "$stars"; cat "$out.graphql"; } > "$out"
+          rm "$out.graphql"
+          while IFS=$'\t' read -r key value; do
+            if ! [[ "$value" =~ ^[0-9]+$ ]]; then
+              echo "::error::Profile stat '$key' is empty or not a number: '$value'"
+              exit 1
+            fi
+          done < "$out"
+          if [ "$(wc -l < "$out")" -ne 7 ]; then
+            echo "::error::Expected 7 profile stats, got $(wc -l < "$out")"
+            exit 1
+          fi
+          echo "Profile stats:"
+          cat "$out"
+
       - name: Render languages.txt
         if: steps.token.outputs.present == 'true'
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/update_languages" languages.txt < "$RUNNER_TEMP/languages.tsv"
 
+      - name: Render stats card
+        if: steps.token.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/render_stats" stats-dark.svg stats-light.svg < "$RUNNER_TEMP/stats.tsv"
+
       - name: Commit
         if: steps.token.outputs.present == 'true'
         run: |
           set -euo pipefail
-          if git diff --quiet -- languages.txt; then
-            echo "languages.txt unchanged; nothing to commit."
+          git add languages.txt stats-dark.svg stats-light.svg
+          if git diff --cached --quiet; then
+            echo "languages.txt and the stats card unchanged; nothing to commit."
             exit 0
           fi
-          git add languages.txt
-          git -c user.name="Lil Voxa" -c user.email=46649267+LilVoxa@users.noreply.github.com commit -m "Update language stats"
+          git -c user.name="Lil Voxa" -c user.email=46649267+LilVoxa@users.noreply.github.com commit -m "Update stats"
           git push
